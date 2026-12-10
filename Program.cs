@@ -67,15 +67,12 @@ namespace AssignmentC_06
 
         static void Main(string[] args)
         {
-            // 1. Create a DeliveryCenter
-            // 2. Read the center name
-
+            
             Console.Write("Enter Delivery Center Name: ");
             string centerName = ReadString("");
 
             DeliveryCenter center = new DeliveryCenter(centerName);
 
-            // 3. Create StandardShipment
             Console.WriteLine("\n=== Standard Shipment ===");
 
             string tracking1 = ReadString("Tracking Code: ");
@@ -91,8 +88,7 @@ namespace AssignmentC_06
                 fee1,
                 address1
             );
-
-            // 4. Create ExpressShipment
+            
             Console.WriteLine("\n=== Express Shipment ===");
 
             string tracking2 = ReadString("Tracking Code: ");
@@ -110,8 +106,7 @@ namespace AssignmentC_06
                 address2,
                 extraFee
             );
-
-            // 5. Create InternationalShipment
+            
             Console.WriteLine("\n=== International Shipment ===");
 
             string tracking3 = ReadString("Tracking Code: ");
@@ -133,10 +128,6 @@ namespace AssignmentC_06
                     customsFee
                 );
 
-            // 6. All shipment data has been read above.
-
-            // 7. Add shipments to DeliveryCenter
-
             Console.WriteLine("\n=== Adding Shipments ===");
 
             if (center.AddShipment(standard))
@@ -148,15 +139,11 @@ namespace AssignmentC_06
             if (center.AddShipment(international))
                 Console.WriteLine("Shipment Added Successfully.");
 
-            // 8. Print all shipments
-
             Console.WriteLine("\n================================");
             Console.WriteLine("Delivery Center: " + center.CenterName);
             Console.WriteLine("================================");
 
             center.DisplayShipments() ;
-
-            // 9. Search using tracking code indexer
 
             Console.WriteLine("\n=== Search Shipment ===");
 
@@ -175,8 +162,6 @@ namespace AssignmentC_06
                 Console.WriteLine("Shipment Not Found.");
             }
 
-            // 10. Remove shipment using tracking code
-
             Console.WriteLine("\n=== Remove Shipment ===");
 
             string removeCode = ReadString(
@@ -188,8 +173,7 @@ namespace AssignmentC_06
                 Console.WriteLine("Shipment Removed Successfully.");
             else
                 Console.WriteLine("Shipment Not Found.");
-
-            // 11. Print remaining shipments
+            
 
             Console.WriteLine("\n================================");
             Console.WriteLine("Remaining Shipments");
